@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Melek’in Doğum Günü 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: #0b0011;
+    --bg2: #3d0043;
+    --pink: #ff66cc;
+  }
+  html,body{
+    margin:0;
+    height:100%;
+    overflow:hidden;
+    font-family:Poppins,sans-serif;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#fff;
+  }
+  /* hearts and flowers */
+  .particle{position:fixed;bottom:-50px;pointer-events:none;mix-blend-mode:screen}
+  .heart{width:22px;height:22px;background:linear-gradient(180deg,#ff79c6,#ff1493);transform:rotate(45deg);border-radius:4px}
+  .heart::before,.heart::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:inherit;top:-11px;left:0}
+  .heart::after{left:-11px;top:0}
+  .flower{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+  .petal{position:absolute;width:12px;height:20px;background:linear-gradient(180deg,#ffd1f0,#ff9ad1);border-radius:10px;transform-origin:50% 90%}
+  .center{width:8px;height:8px;background:radial-gradient(circle,#ffd86b,#ffb84d);border-radius:50%}
+
+  /* layout */
+  .scene{display:flex;align-items:center;justify-content:space-between;gap:20px;height:100vh;padding:0 5%;box-sizing:border-box}
+  .letter{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:24px;box-shadow:0 0 20px rgba(255,102,204,0.3);backdrop-filter:blur(8px);animation:fadeIn 1.2s}
+  .letter h1{text-align:center;margin-top:0;font-size:22px}
+  .letter p{white-space:pre-line;font-size:16px;line-height:1.6}
+  .cake-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .cake{width:220px;height:110px;background:linear-gradient(180deg,#ffdce6,#ffb6cc);border-radius:16px 16px 10px 10px;box-shadow:0 12px 30px rgba(0,0,0,0.45);position:relative}
+  .candles{position:absolute;top:-40px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+  .candle{width:10px;height:40px;background:#fff;border-radius:3px;position:relative}
+  .wick{width:2px;height:6px;background:#222;position:absolute;top:-6px;left:50%;transform:translateX(-50%)}
+  .flame{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:12px;height:16px;background:radial-gradient(circle,#ffef6b,#ff8a00);border-radius:50%;animation:flicker .12s infinite alternate}
+  @keyframes flicker{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(.9)}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .btn{margin-top:20px;padding:10px 20px;border:none;border-radius:12px;background:#ff66cc;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 0 15px #ff66cc}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<div class="scene">
+  <div class="letter">
+    <h1>Mektup</h1>
+    <p>
+Hayattaki en doğru iyikimsin
+Seninle her an daha güzel
+Her gülüşün dünyamı aydınlatıyor
+Seninle olmak en büyük şansım
+Varlığın ruhuma huzur veriyor
+Sen benim en değerli mucizemsin
+Her doğum günün bana mutluluk getiriyor
+Seninle her şey anlam kazanıyor
+Seni çok seviyorum
+Zorlu günler geçirdik geçircez ama eminimki beraber çok güzel günlerede tanıklık edicez
+Seni hep destekliycem seni çok seviyorum
+Doğum günün kutlu olsun
+Hayatta hep en iyi yerlere gel beraber gelelim inşallah
+    </p>
+  </div>
+
+  <div class="cake-area">
+    <div class="cake" id="cake">
+      <div class="candles" id="candles"></div>
+    </div>
+    <button class="btn" id="blowBtn">Mumları Üfle 🎂</button>
+  </div>
+</div>
+
+<script>
+// create hearts & flowers
+const p = document.getElementById('particles')
+function heart(x){
+  const e=document.createElement('div')
+  e.className='particle heart'
+  e.style.left=x+'px'
+  const dur=4000+Math.random()*3000
+  e.style.transition=`transform ${dur}ms linear, opacity ${dur}ms linear`
+  p.appendChild(e)
+  requestAnimationFrame(()=>{e.style.transform=`translateY(-110vh) rotate(${Math.random()*40-20}deg)`;e.style.opacity=0})
+  setTimeout(()=>e.remove(),dur+100)
+}
+function flower(x){
+  const e=document.createElement('div')
+  e.className='particle flower'
+  e.innerHTML=`
+  <div class="petal" style="transform:rotate(0deg) translateY(-6px)"></div>
+  <div class="petal" style="transform:rotate(72deg) translateY(-6px)"></div>
+  <div class="petal" style="transform:rotate(144deg) translateY(-6px)"></div>
+  <div class="petal" style="transform:rotate(216deg) translateY(-6px)"></div>
+  <div class="petal" style="transform:rotate(288deg) translateY(-6px)"></div>
+  <div class="center"></div>`
+  e.style.left=x+'px'
+  const dur=5000
+  e.style.transition=`transform ${dur}ms linear, opacity ${dur}ms linear`
+  p.appendChild(e)
+  requestAnimationFrame(()=>{e.style.transform=`translateY(-110vh)`;e.style.opacity=0})
+  setTimeout(()=>e.remove(),dur+100)
+}
+setInterval(()=>{
+  const x=Math.random()*window.innerWidth
+  if(Math.random()<0.6)heart(x)
+  if(Math.random()<0.4)flower(x)
+},300)
+
+// candles
+const cDiv=document.getElementById('candles')
+for(let i=0;i<6;i++){
+  const c=document.createElement('div')
+  c.className='candle'
+  c.innerHTML='<div class="wick"></div><div class="flame"></div>'
+  cDiv.appendChild(c)
+}
+
+// blow button
+document.getElementById('blowBtn').addEventListener('click',()=>{
+  document.querySelectorAll('.flame').forEach(f=>{
+    f.style.animation='none'
+    f.style.opacity='0'
+  })
+  for(let i=0;i<20;i++){
+    const x=window.innerWidth/2+(Math.random()*400-200)
+    if(Math.random()<0.6)heart(x)
+    else flower(x)
+  }
+})
+</script>
+</body>
+</html>
